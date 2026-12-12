@@ -7,6 +7,8 @@ class Player:
         self.col = col
         self.row = row
         self.health = 100
+        self.max_health = 100
+        self.attack_power = 10
         
     def move(self, dx, dy):
         new_col = self.col + dx
@@ -14,6 +16,9 @@ class Player:
         if is_walkable(new_col, new_row):
             self.col = new_col
             self.row = new_row
+    
+    def take_damage(self, amount):
+        self.health = max(0, self.health - amount)
         
     def draw(self, screen):
         x = self.col * TILESIZE
