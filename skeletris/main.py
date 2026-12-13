@@ -3,6 +3,7 @@ from settings import TILESIZE, WIDTH, HEIGHT, FPS, BACKGROUND_COLOR
 from player import Player
 from enemy import Enemy
 from dungeon import draw_map
+from items import Weapon, Potion
 
 def is_adjacent(a_col, a_row, b_col, b_row):
     distance = abs(a_col - b_col) + abs(a_row - b_row)
@@ -28,6 +29,9 @@ pygame.display.set_caption("Skeletris")
 clock = pygame.time.Clock()
 
 player = Player(1, 1)
+potion = Potion(20)
+potion_available = True
+
 enemies =[Enemy(3, 3), Enemy(12, 6)]
 
 running = True
@@ -50,6 +54,10 @@ while running:
                 enemies = [enemy for enemy in enemies if enemy.is_alive()]
                 if target is not None:
                     enemy_attack(player, enemies)
+            elif event.key == pygame.K_h:
+                if potion_available:
+                    potion.use(player)
+                    potion_available = False
     
     screen.fill(BACKGROUND_COLOR)
     draw_map(screen)

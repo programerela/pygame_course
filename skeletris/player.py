@@ -1,6 +1,7 @@
 import pygame
 from settings import PLAYER_COLOR, TILESIZE
 from dungeon import is_walkable
+from items import Weapon
 
 class Player:
     def __init__(self, col, row):
@@ -8,7 +9,11 @@ class Player:
         self.row = row
         self.health = 100
         self.max_health = 100
-        self.attack_power = 10
+        self.weapon = Weapon("Basic Sword", 10)
+    
+    @property
+    def attack_power(self):
+        return self.weapon.damage
         
     def move(self, dx, dy):
         new_col = self.col + dx
